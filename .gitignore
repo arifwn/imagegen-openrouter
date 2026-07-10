@@ -1,0 +1,12 @@
+.envrc
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Generated image output
+output/
+tmp/imagegen/

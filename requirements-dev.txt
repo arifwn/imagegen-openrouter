@@ -1,0 +1,5 @@
+# Development / test dependencies for the imagegen-openrouter skill.
+# The skill itself needs no runtime dependencies for generate/edit (stdlib only);
+# Pillow is optional and only used for --downscale-max-dim and remove_chroma_key.py.
+pytest>=8.0
+pillow>=10.0

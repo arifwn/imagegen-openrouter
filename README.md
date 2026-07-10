@@ -1,0 +1,106 @@
+ImageGen Skill (OpenRouter)
+===========================
+
+An image generation skill that generates and edits images from text prompts using image models
+on [OpenRouter](https://openrouter.ai). It can also produce transparent-background assets such
+as icons and sprites via a local chroma-key workflow.
+
+This is a fork of OpenAI Codex's `imagegen` skill, re-worked to run on OpenRouter (a single,
+open ecosystem of many image models) instead of the OpenAI platform. Support for additional
+platforms, including local models, is planned.
+
+## Setup
+
+You need an OpenRouter API key. Sign up at https://openrouter.ai and create a key at
+https://openrouter.ai/keys.
+
+Provide the key any of these ways (the CLI checks them in this order, first match wins):
+
+```bash
+# 1. Environment variable (canonical, namespaced)
+export IMAGEGEN_OPENROUTER_API_KEY="sk-or-..."
+
+# 2. Or OpenRouter's conventional name — handy if you already use it elsewhere
+export OPENROUTER_API_KEY="sk-or-..."
+
+# 3. Or a .env file in the project (or skill) directory — no shell setup needed
+echo 'OPENROUTER_API_KEY=sk-or-...' > .env
+
+# 4. Or a one-off flag (avoid on shared machines: it can leak into shell history)
+python scripts/image_gen.py generate --api-key "sk-or-..." --prompt "..." --out out.png
+```
+
+A `--api-key` flag, if given, overrides all of the above.
+
+Optionally set a default model (otherwise `google/gemini-3.1-flash-lite-image` is used):
+
+```bash
+export IMAGEGEN_DEFAULT_MODEL="google/gemini-3.1-flash-lite-image"
+```
+
+Browse available image models at https://openrouter.ai/models?output_modalities=image.
+
+No Python packages are required for `generate`/`edit`/`generate-batch` (standard library only).
+[Pillow](https://python-pillow.org/) is optional and only needed for `--downscale-max-dim` and
+the transparent-background helper (`scripts/remove_chroma_key.py`): `pip install pillow`.
+
+## Usage
+
+```bash
+# Generate
+python scripts/image_gen.py generate \
+  --prompt "A cozy alpine cabin at dawn" \
+  --out output/imagegen/alpine-cabin.png
+
+# Edit an existing image
+python scripts/image_gen.py edit \
+  --image input.png \
+  --prompt "Replace only the background with a warm sunset" \
+  --out output/imagegen/sunset-edit.png
+
+# Preview the request without calling the API (no key needed)
+python scripts/image_gen.py generate --prompt "test" --out out.png --dry-run
+```
+
+See `references/cli.md` for the full command reference and `SKILL.md` for how an agent should
+use the skill.
+
+## Options
+
+Common options (shared by `generate`, `edit`, and `generate-batch`):
+
+- `--prompt` / `--prompt-file`: the text prompt (one is required).
+- `--model`: OpenRouter model slug; overrides `IMAGEGEN_DEFAULT_MODEL`.
+- `--api-key`: OpenRouter key; overrides the env vars and `.env` file.
+- `--n`: number of variants of one prompt (1–10; one API call per variant).
+- `--out` / `--out-dir`: output file or directory.
+- `--output-format`: saved file format — `png` (default), `jpeg`, or `webp`.
+- `--aspect-ratio`: aspect-ratio hint appended to the prompt, e.g. `16:9`.
+- `--force`: overwrite existing files.
+- `--dry-run`: print the request payload and output paths without calling the API.
+- `--downscale-max-dim`: also write a smaller `-web` copy (requires Pillow).
+- Prompt hints: `--use-case`, `--scene`, `--subject`, `--style`, `--composition`, `--lighting`,
+  `--palette`, `--materials`, `--text`, `--constraints`, `--negative` (`--no-augment` disables).
+
+Subcommand-specific:
+
+- `edit`: `--image` (repeatable) — input image(s) to edit.
+- `generate-batch`: `--input <jsonl>` (required), `--out-dir` (required), `--concurrency`,
+  `--fail-fast`.
+
+## Running tests
+
+The test suite runs fully offline (the network layer is mocked — no API key needed):
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+Credits and license
+====================
+
+Forked from OpenAI Codex's `imagegen` skill:
+https://github.com/openai/codex/tree/main/codex-rs/skills/src/assets/samples/imagegen
+
+Licensed under the Apache License 2.0 — see `LICENSE.txt` and `NOTICE`.

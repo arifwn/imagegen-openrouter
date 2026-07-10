@@ -1,0 +1,18 @@
+imagegen-openrouter
+Copyright 2026 Arif Widi Nugroho and contributors
+
+This product includes software originally developed by OpenAI as the "imagegen"
+skill within OpenAI Codex (https://github.com/openai/codex), licensed under the
+Apache License, Version 2.0.
+
+This fork has been modified to generate and edit images through OpenRouter
+(https://openrouter.ai) instead of the OpenAI platform. Modifications include:
+
+  - Replacing the OpenAI Images API transport with OpenRouter's chat-completions
+    endpoint (modalities: ["image", "text"]) using the Python standard library.
+  - Configuration via IMAGEGEN_OPENROUTER_API_KEY and IMAGEGEN_DEFAULT_MODEL.
+  - Collapsing the original two-mode design (built-in tool + CLI fallback) into a
+    single CLI mode, and removing OpenAI/Codex-specific behavior.
+  - Adding an offline test suite and continuous integration.
+
+See LICENSE.txt for the full Apache License, Version 2.0.
