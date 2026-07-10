@@ -88,6 +88,31 @@ Subcommand-specific:
 - `generate-batch`: `--input <jsonl>` (required), `--out-dir` (required), `--concurrency`,
   `--fail-fast`.
 
+## Publishing
+
+To package the skill for distribution to a skills repository, use `scripts/publish.sh`. It
+builds the archive with `git archive`, so only **committed** files are included — untracked and
+gitignored files (`.env`, `.envrc`, `tmp/`, `output/`, `.venv/`, `__pycache__/`) can never end
+up in the package. On top of that, it scans the file list and packaged text and **refuses to
+publish** if anything sensitive slips through (a force-added `.env`, `*.pem`/`*.key`, or a real
+`sk-or-v1-...` key).
+
+```bash
+# Preview exactly what would be packaged, without writing anything
+scripts/publish.sh --list
+
+# Build the package -> dist/imagegen-openrouter.zip
+scripts/publish.sh
+
+# Package a specific tag/branch/commit, or use tar.gz
+scripts/publish.sh --ref v1.0.0
+scripts/publish.sh --format tar.gz
+```
+
+The archive nests everything under an `imagegen-openrouter/` directory (as most skills
+registries expect) and is written to `dist/` (gitignored). Because the package is built from a
+committed ref, commit your changes before publishing — uncommitted edits are not included.
+
 ## Running tests
 
 The test suite runs fully offline (the network layer is mocked — no API key needed):

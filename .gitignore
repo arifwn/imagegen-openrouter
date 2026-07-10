@@ -10,3 +10,6 @@ __pycache__/
 # Generated image output
 output/
 tmp/imagegen/
+
+# Publish artifacts
+dist/
