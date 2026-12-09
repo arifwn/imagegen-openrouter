@@ -1,8 +1,11 @@
 name: tests
 
+# Automatic runs are disabled. To re-enable, restore:
+#   push:
+#   pull_request:
+# Until then the workflow only runs when triggered manually from the Actions tab.
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   pytest:

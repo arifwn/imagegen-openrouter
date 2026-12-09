@@ -15,7 +15,7 @@ Two audiences consume this repo:
 ```bash
 # Run the offline test suite (network is mocked; no API key needed)
 pip install -r requirements-dev.txt
-pytest                          # or: pytest -q  (matches CI)
+pytest                          # or: pytest -q  (same as the CI workflow)
 
 # Run a single test
 pytest tests/test_image_gen.py::test_name -q
@@ -24,7 +24,7 @@ pytest tests/test_image_gen.py::test_name -q
 python scripts/image_gen.py generate --prompt "test" --out out.png --dry-run
 ```
 
-CI (`.github/workflows/test.yml`) runs `pytest -q` on Python 3.9 and 3.12. **Keep the CLI stdlib-only and 3.9-compatible** for the `generate`/`edit`/`generate-batch` paths — Pillow is imported lazily and only for `--downscale-max-dim` and `scripts/remove_chroma_key.py`.
+CI (`.github/workflows/test.yml`) runs `pytest -q` on Python 3.9 and 3.12. Automatic runs on push/PR are disabled; it runs only when triggered manually (`workflow_dispatch`), so run `pytest` locally before pushing. **Keep the CLI stdlib-only and 3.9-compatible** for the `generate`/`edit`/`generate-batch` paths — Pillow is imported lazily and only for `--downscale-max-dim` and `scripts/remove_chroma_key.py`.
 
 ## Architecture
 
