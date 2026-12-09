@@ -23,7 +23,7 @@ first match wins:
 
 ```bash
 export IMAGEGEN_OPENROUTER_API_KEY="sk-or-..."      # or OPENROUTER_API_KEY
-export IMAGEGEN_DEFAULT_MODEL="google/gemini-3.1-flash-lite-image"   # optional
+export IMAGEGEN_DEFAULT_MODEL="google/gemini-nano-banana-3"   # optional
 
 # or, without touching the shell:
 echo 'OPENROUTER_API_KEY=sk-or-...' > .env
@@ -59,7 +59,7 @@ python scripts/image_gen.py edit \
 ```
 
 ## Models
-- Default model: `$IMAGEGEN_DEFAULT_MODEL`, or `google/gemini-3.1-flash-lite-image` if unset.
+- Default model: `$IMAGEGEN_DEFAULT_MODEL`, or `google/gemini-nano-banana-3` if unset.
 - Override per call with `--model <slug>`, for example
   `--model bytedance-seed/seedream-4.5` or `--model black-forest-labs/flux.2-pro`.
 - Browse image models: https://openrouter.ai/models?output_modalities=image
@@ -67,7 +67,7 @@ python scripts/image_gen.py edit \
   for dense text, photorealism, or identity-sensitive edits.
 
 ## Defaults
-- Model: `google/gemini-3.1-flash-lite-image` (unless overridden by env or `--model`)
+- Model: `google/gemini-nano-banana-3` (unless overridden by env or `--model`)
 - Saved file format: `png` (`--output-format png|jpeg|webp`)
 - Default one-off output path: `output/imagegen/output.png`
 - `--n`: `1` (max `10`) — variants of a single prompt, one API call per variant

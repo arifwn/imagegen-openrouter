@@ -34,7 +34,7 @@ CI (`.github/workflows/test.yml`) runs `pytest -q` on Python 3.9 and 3.12. **Kee
 - **Data flow:** `_build_payload` → `_post_with_retries` (exponential backoff on 429/5xx/network errors via `_is_transient_error`) → `_extract_images` pulls base64 data URLs from `choices[0].message.images[*].image_url.url` → `_decode_write_and_downscale` writes files. `--n` variants are *separate* API calls (`_generate_images` loops), not one multi-image request.
 - **Three subcommands** share `_add_shared_args`: `generate`, `edit` (adds `--image`, repeatable), `generate-batch` (JSONL input, `ThreadPoolExecutor` with `--concurrency`, `--fail-fast`).
 - **Prompt augmentation** (`_augment_prompt_fields`) assembles the labeled spec from `SKILL.md` (Use case / Subject / Style / …) out of the `--use-case`, `--scene`, etc. flags. On by default; `--no-augment` disables. The field labels here must stay in sync with the schema documented in `SKILL.md`.
-- **API key resolution** (`_resolve_api_key`, precedence order): `--api-key` flag (seeds `IMAGEGEN_OPENROUTER_API_KEY` in `os.environ`) → `IMAGEGEN_OPENROUTER_API_KEY` env → `OPENROUTER_API_KEY` env → `.env` file (cwd first, then skill root). Default model is `google/gemini-3.1-flash-lite-image`, overridable via `IMAGEGEN_DEFAULT_MODEL` or `--model`.
+- **API key resolution** (`_resolve_api_key`, precedence order): `--api-key` flag (seeds `IMAGEGEN_OPENROUTER_API_KEY` in `os.environ`) → `IMAGEGEN_OPENROUTER_API_KEY` env → `OPENROUTER_API_KEY` env → `.env` file (cwd first, then skill root). Default model is `google/gemini-nano-banana-3`, overridable via `IMAGEGEN_DEFAULT_MODEL` or `--model`.
 
 ## Conventions specific to this repo
 

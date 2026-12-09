@@ -32,7 +32,7 @@ Prefer setting an environment variable or a `.env` file so the key is not passed
 line. Other config:
 
 - `IMAGEGEN_DEFAULT_MODEL` (optional) — the default model slug. If unset, the CLI uses
-  `google/gemini-3.1-flash-lite-image`. Override per-call with `--model`.
+  `google/gemini-nano-banana-3`. Override per-call with `--model`.
 
 No Python packages are required for `generate`/`edit`/`generate-batch` (standard library only).
 Pillow is optional and only needed for `--downscale-max-dim` and the chroma-key helper

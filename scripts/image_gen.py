@@ -7,7 +7,7 @@ message's ``images`` array as base64 data URLs.
 
 Configuration (environment variables):
 - ``IMAGEGEN_OPENROUTER_API_KEY``  required for live calls (https://openrouter.ai/keys)
-- ``IMAGEGEN_DEFAULT_MODEL``       optional; default ``google/gemini-3.1-flash-lite-image``
+- ``IMAGEGEN_DEFAULT_MODEL``       optional; default ``google/gemini-nano-banana-3``
 
 Subcommands: ``generate``, ``edit``, ``generate-batch``.
 Every network call goes through :func:`_post_chat_completion`, the single seam that tests
@@ -35,7 +35,7 @@ OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 API_KEY_ENV = "IMAGEGEN_OPENROUTER_API_KEY"
 ALT_API_KEY_ENV = "OPENROUTER_API_KEY"
 DEFAULT_MODEL_ENV = "IMAGEGEN_DEFAULT_MODEL"
-FALLBACK_MODEL = "google/gemini-3.1-flash-lite-image"
+FALLBACK_MODEL = "google/gemini-nano-banana-3"
 
 DEFAULT_OUTPUT_FORMAT = "png"
 DEFAULT_CONCURRENCY = 5

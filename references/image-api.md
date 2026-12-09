@@ -15,7 +15,7 @@ Send a normal chat request with `modalities: ["image", "text"]`:
 
 ```json
 {
-  "model": "google/gemini-3.1-flash-lite-image",
+  "model": "google/gemini-nano-banana-3",
   "modalities": ["image", "text"],
   "messages": [
     {
@@ -82,8 +82,8 @@ model and are best expressed in the prompt (see `--aspect-ratio` and `--composit
 ## Models
 - Discover image models: https://openrouter.ai/models?output_modalities=image
 - Programmatic discovery is also available via OpenRouter's models API.
-- Example slugs: `google/gemini-3.1-flash-lite-image`, `bytedance-seed/seedream-4.5`,
-  `black-forest-labs/flux.2-pro`, `openai/gpt-image-1`.
+- Example slugs: `google/gemini-nano-banana-3`, `google/gemini-3.1-flash-lite-image`,
+  `bytedance-seed/seedream-4.5`, `black-forest-labs/flux.2-pro`, `openai/gpt-image-1`.
 - Capabilities differ per model (text rendering fidelity, native transparency, max resolution,
   cost, latency). Choose accordingly.
 

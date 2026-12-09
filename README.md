@@ -32,10 +32,10 @@ python scripts/image_gen.py generate --api-key "sk-or-..." --prompt "..." --out 
 
 A `--api-key` flag, if given, overrides all of the above.
 
-Optionally set a default model (otherwise `google/gemini-3.1-flash-lite-image` is used):
+Optionally set a default model (otherwise `google/gemini-nano-banana-3` is used):
 
 ```bash
-export IMAGEGEN_DEFAULT_MODEL="google/gemini-3.1-flash-lite-image"
+export IMAGEGEN_DEFAULT_MODEL="google/gemini-nano-banana-3"
 ```
 
 Browse available image models at https://openrouter.ai/models?output_modalities=image.

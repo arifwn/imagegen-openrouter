@@ -16,7 +16,7 @@ For transparent images, prompt for a flat chroma-key background and remove it lo
 `python scripts/remove_chroma_key.py` (see the transparent-image workflow in `SKILL.md`).
 
 Model notes:
-- The default model is `$IMAGEGEN_DEFAULT_MODEL`, or `google/gemini-3.1-flash-lite-image` if
+- The default model is `$IMAGEGEN_DEFAULT_MODEL`, or `google/gemini-nano-banana-3` if
   unset; override with `--model`.
 - Model capabilities differ (text-rendering fidelity, native transparency, max resolution,
   cost, latency). Pick a stronger model for dense text, photorealism, or identity-sensitive
