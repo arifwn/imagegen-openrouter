@@ -18,14 +18,15 @@
 #   scripts/publish.sh                 # package HEAD -> dist/imagegen-openrouter.zip
 #   scripts/publish.sh --ref v1.2.0    # package a specific tag/branch/commit
 #   scripts/publish.sh --format tar.gz # tar.gz instead of zip
-#   scripts/publish.sh --list          # just print what WOULD be packaged, then exit
+#   scripts/publish.sh --format skill  # .skill file for claude.ai upload (a zip with .skill extension)
+#   scripts/publish.sh --list         # just print what WOULD be packaged, then exit
 #
 set -euo pipefail
 
 # --- config -----------------------------------------------------------------
 SKILL_NAME="imagegen-openrouter"
 REF="HEAD"
-FORMAT="zip"          # zip | tar.gz | tgz | tar
+FORMAT="zip"          # zip | skill | tar.gz | tgz | tar
 LIST_ONLY=0
 
 # Paths that must NEVER appear in a published package. Matched (regex, case
@@ -119,9 +120,20 @@ if [ "${#secret_hits[@]}" -gt 0 ]; then
   exit 1
 fi
 
+# --- .env template ----------------------------------------------------------
+# The package ships a .env with the key left BLANK, so users know where to put
+# it. It is generated here from this fixed text, never copied from disk, so a
+# real local .env can never leak into the archive.
+ENV_TEMPLATE='# OpenRouter API key for the imagegen-openrouter skill.
+# Create one at https://openrouter.ai/keys and paste it after the = sign.
+# Environment variables (IMAGEGEN_OPENROUTER_API_KEY, OPENROUTER_API_KEY) take precedence.
+IMAGEGEN_OPENROUTER_API_KEY=
+'
+
 # --- list-only mode ---------------------------------------------------------
-echo "Files to package (${#FILES[@]}), from ref '$REF':"
+echo "Files to package ($((${#FILES[@]} + 1))), from ref '$REF':"
 printf '  %s\n' "${FILES[@]}"
+echo "  .env  (generated template, key left blank)"
 if [ "$LIST_ONLY" -eq 1 ]; then
   echo "(--list: no archive written)"
   exit 0
@@ -133,6 +145,7 @@ mkdir -p "$DIST_DIR"
 
 case "$FORMAT" in
   zip)          EXT="zip";    GITFMT="zip" ;;
+  skill)        EXT="skill";  GITFMT="zip" ;;   # claude.ai upload: same zip, .skill extension
   tar.gz|tgz)   EXT="tar.gz"; GITFMT="tar.gz" ;;
   tar)          EXT="tar";    GITFMT="tar" ;;
   *) echo "error: unsupported --format '$FORMAT'" >&2; exit 2 ;;
@@ -141,11 +154,12 @@ esac
 OUT="$DIST_DIR/${SKILL_NAME}.${EXT}"
 # --prefix nests everything under a named folder, which most skills
 # repositories expect (the skill lives in its own directory).
-git archive --format="$GITFMT" --prefix="${SKILL_NAME}/" "$REF" -o "$OUT"
+git archive --format="$GITFMT" --prefix="${SKILL_NAME}/" \
+  --add-virtual-file="${SKILL_NAME}/.env:${ENV_TEMPLATE}" "$REF" -o "$OUT"
 
 echo
 echo "Packaged -> $OUT"
 echo "  ref:    $REF ($(git rev-parse --short "$REF"))"
-echo "  files:  ${#FILES[@]}"
+echo "  files:  $((${#FILES[@]} + 1)) (incl. blank .env template)"
 echo "  size:   $(du -h "$OUT" | cut -f1)"
-echo "Verified: no .env/.envrc/tmp/output or secrets included."
+echo "Verified: no local .env/.envrc/tmp/output or secrets included (.env is a blank template)."

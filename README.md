@@ -107,7 +107,17 @@ scripts/publish.sh
 # Package a specific tag/branch/commit, or use tar.gz
 scripts/publish.sh --ref v1.0.0
 scripts/publish.sh --format tar.gz
+
+# Build a .skill file for uploading to claude.ai -> dist/imagegen-openrouter.skill
+scripts/publish.sh --format skill
 ```
+
+claude.ai's skill upload accepts `.skill` files rather than `.zip`. A `.skill` file is the same
+zip archive with a different extension.
+
+Every package includes an `imagegen-openrouter/.env` template with the key left blank
+(`IMAGEGEN_OPENROUTER_API_KEY=`), so users know where to put their key. The script generates it
+from fixed text at build time; your local `.env` is never read or packaged.
 
 The archive nests everything under an `imagegen-openrouter/` directory (as most skills
 registries expect) and is written to `dist/` (gitignored). Because the package is built from a
